@@ -40,7 +40,7 @@
   },
   "description": "专注森林 Forest 复刻版：种树专注计时应用（Web / Android / Windows）",
   "devDependencies": {
-    "@capacitor/cli": "^6.2.2",
+    "@capacitor/cli": "^9.2.1",
     "electron": "^33.2.0",
     "electron-builder": "^25.1.8"
   },
