@@ -1,0 +1,38 @@
+name: Storage tests
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: storage-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Check scripts
+        run: |
+          node --check app.js
+          node --check main.js
+          node --check preload.js
+      - name: Test save compatibility
+        run: |
+          npm test
+      - name: Verify web assets
+        run: |
+          npm run sync-web
+          for file in index.html style.css app.js; do cmp "$file" "dist-web/$file"; done
