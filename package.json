@@ -36,7 +36,7 @@
   },
   "dependencies": {
     "@capacitor/android": "^6.2.2",
-    "@capacitor/core": "^6.2.2"
+    "@capacitor/core": "^9.2.1"
   },
   "description": "专注森林 Forest 复刻版：种树专注计时应用（Web / Android / Windows）",
   "devDependencies": {
